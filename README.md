@@ -336,11 +336,15 @@ day01/
 ├── __init__.py
 ├── input.txt
 ├── input_test.txt
+├── plan_a.md
+├── plan_b.md
 ├── solution_a.py
 ├── solution_a.rb
 ├── solution_a.js
 ├── solution_a.sh
+├── solution_b.py
 ├── tests_a.py
+├── tests_b.py
 └── tests_a.rb
 ```
 
