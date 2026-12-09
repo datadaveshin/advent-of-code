@@ -1,7 +1,3 @@
-########
-# CUSTOM
-########
-
 # Python
 .venv/
 __pycache__/
@@ -16,5 +12,12 @@ __pycache__/
 
 # Advent of Code personal puzzle inputs
 input.txt
+
 # In case I use thier provided example code
 input_aoc.txt
+
+# Ignore planning documents
+plan.md
+
+# Keep the example planning document
+!year2015/day00/plan.md

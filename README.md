@@ -4,49 +4,55 @@ A collection of my solutions to [Advent of Code](https://adventofcode.com/) prog
 
 The primary objectives of this repository are to practice programming, explore different approaches to problem-solving, and keep a record of my solutions over time.
 
+In addition, I also wanted to make an example of how to set up a simple hand-made testing suite for working on code challenges or other projects for one of my friends. Common testing suites can be daunting, so making one of your own helps you understand how they work.
+
 The repository is initially set up for Python, but solutions in Ruby, JavaScript, shell scripting, and other languages may be added. Some problems may have implementations in multiple languages as an exercise in porting code and exploring language-specific approaches.
 
 ## Project Structure
 
 Solutions are organized by year and day. Each day has its own directory containing its solutions, tests, input files, and optional planning notes.
 
-The general directory structure is:
+The current directory structure is:
 
 ```text
 advent-of-code/
 ├── .gitignore
+├── .venv/
 ├── README.md
 ├── assertions.py
-├── .venv/
-├── year2015/
-│   ├── __init__.py
-│   ├── day01/
-│   │   ├── __init__.py
-│   │   ├── input.txt
-│   │   ├── input_test.txt
-│   │   ├── solution_a.py
-│   │   ├── solution_a.rb
-│   │   ├── solution_b.py
-│   │   ├── tests_a.py
-│   │   └── tests_b.py
-│   └── day07/
-│       ├── __init__.py
-│       ├── input.txt
-│       ├── input_test.txt
-│       ├── solution_a.py
-│       ├── tests_a.py
-│       └── plan.md
-└── year2024/
+├── run_solution
+├── run_tests
+└── year2015/
     ├── __init__.py
-    └── day01/
-        ├── input.txt
-        ├── solution_a.js
-        └── solution_a.sh
+    ├── day00/
+    │   ├── __init__.py
+    │   ├── solution_a.py
+    │   └── tests_a.py
+    └── day07/
+        ├── __init__.py
+        ├── plan.md
+        ├── solution_a.py
+        └── tests_a.py
 ```
 
-This is a general example. Not every day will necessarily contain all of these files.
+Additional year and day directories will be added as more challenges are attempted. Solutions in other programming languages may be placed alongside the Python solutions.
 
-Personal puzzle inputs (`input.txt`) and the Python virtual environment (`.venv/`) are excluded from version control.
+Personal puzzle inputs (`input.txt`), Python cache files (`__pycache__/`), and the Python virtual environment (`.venv/`) are excluded from version control.
+
+### Example Directory (day00)
+
+The `year2015/day00/` directory is not an actual Advent of Code challenge. It contains example solution and test modules demonstrating how the testing system works.
+
+It can be used as a reference or copied as a starting point when beginning a new challenge.
+
+The examples demonstrate:
+
+- Importing functions from the shared assertions module.
+- Importing a solution module into a test module.
+- Testing individual functions.
+- Testing the return types of functions.
+- Testing the solution module's `main()` function.
+- Reporting passing and failing tests.
 
 ## Python Setup
 
@@ -76,19 +82,26 @@ To deactivate it:
 deactivate
 ```
 
-## Running Python Solutions
+## Running Python Solutions and Tests
 
-Python solutions should be run as modules from the root directory of the repository.
+Python solutions and tests should be run as modules from the root directory of the repository.
 
-For example, to run the solution for Day 7, Part A, of Advent of Code 2015:
+For example, to run the example solution in `day00/`:
 
 ```bash
-python3 -m year2015.day07.solution_a
+python3 -m year2015.day00.solution_a
 ```
 
 To run its associated tests:
 
 ```bash
+python3 -m year2015.day00.tests_a
+```
+
+To run the solution and tests for Day 7, Part A, of Advent of Code 2015:
+
+```bash
+python3 -m year2015.day07.solution_a
 python3 -m year2015.day07.tests_a
 ```
 
@@ -100,6 +113,69 @@ python3 -m yearYYYY.dayDD.tests_a
 ```
 
 Running the files as modules allows them to import shared utilities and other modules within the repository without modifying Python's import path.
+
+### Convenience Scripts
+
+To avoid repeatedly typing the full module commands, two shell scripts are provided in the root directory:
+
+- `run_solution` — runs the selected solution.
+- `run_tests` — runs the selected test suite.
+
+Both scripts are initially configured to run the example modules in `year2015/day00/`, allowing you to try out the testing system before implementing an actual solution.
+
+#### run_solution
+
+```bash
+#!/usr/bin/env bash
+#
+# Uncomment or modify the command for the solution you want to run.
+# Then run `./run_solution`
+###################################################################
+
+python3 -m year2015.day00.solution_a
+
+# python3 -m year2015.day01.solution_a
+# python3 -m year2015.day01.solution_b
+
+# python3 -m year2015.day07.solution_a
+```
+
+#### run_tests
+
+```bash
+#!/usr/bin/env bash
+
+################################################################
+# Uncomment or modify the command for the tests you want to run.
+# Then run `./run_tests`
+################################################################
+
+python3 -m year2015.day00.tests_a
+
+# python3 -m year2015.day01.tests_a
+# python3 -m year2015.day01.tests_b
+
+# python3 -m year2015.day07.tests_a
+```
+
+If necessary, make the scripts executable:
+
+```bash
+chmod +x run_solution run_tests
+```
+
+With the virtual environment activated, run the scripts from the root directory of the repository:
+
+```bash
+./run_solution
+./run_tests
+```
+
+The example test suite contains both passing and intentionally failing tests. The failing tests are included to demonstrate how the assertion functions report failures.
+
+When switching to another challenge, simply comment out the current command and uncomment or add the appropriate command in each script.
+
+The scripts can also be used to run solutions and tests written in other programming languages by adding the appropriate interpreter commands.
 
 ## Testing
 
@@ -113,7 +189,21 @@ The shared `assertions.py` module contains reusable assertion functions for test
 
 These functions print a `PASS` or `FAIL` message based on the results of each test.
 
-This provides a simple testing skeleton that can be reused for different programming challenges.
+This provides a simple testing skeleton that can be reused for different programming challenges. See the `year2015/day00/` directory for working examples.
+
+To further understand how testing works, add more types of comparisons to this file, or make another file such as `assertions.js` to test JavaScript. This will help you learn about how some types of data can't be compared directly... 
+
+For example in Python, the following is truthy:
+```py
+>>> {"a": 1, "b": 2} == {"a": 1, "b": 2}
+True
+```
+
+But not in JavaScript - so you will have to make your own Object comparison
+```js
+> {"a": 1, "b": 2} == {"a": 1, "b": 2}
+false
+````
 
 ### Example Solution Module
 
@@ -136,6 +226,8 @@ if __name__ == "__main__":
 ```
 
 The `if __name__ == "__main__":` block allows the module to be executed directly without automatically running `main()` when the module is imported by another module.
+
+Note that this example returns a value from `main()` rather than printing it. The returned value can be checked by the test suite.
 
 ### Example Test Module
 
@@ -193,6 +285,30 @@ Some test modules may also contain intentionally failing assertions to demonstra
 
 This is intentionally a lightweight testing system for programming practice, rather than a replacement for a full-featured testing framework.
 
+## Starting a New Challenge
+
+The `day00/` directory can be used as a template when starting a new Python challenge.
+
+For example, to start Day 8 of Advent of Code 2015, run the following from the repository root:
+
+```bash
+mkdir -p year2015/day08
+
+cp year2015/day00/__init__.py year2015/day08/
+cp year2015/day00/solution_a.py year2015/day08/
+cp year2015/day00/tests_a.py year2015/day08/
+```
+
+Then:
+
+1. Obtain your personal puzzle input and save it as `input.txt` in the new directory.
+2. Modify `solution_a.py` to implement your solution.
+3. Modify `tests_a.py` to test your functions and expected results.
+4. Update the commands in `run_solution` and `run_tests`.
+5. Add additional solution and test modules for Part B as needed.
+
+Because the test module uses relative imports, its import statements can be reused in each new challenge directory.
+
 ## Puzzle Input Files
 
 In accordance with the [Advent of Code guidelines](https://adventofcode.com/about), official puzzle descriptions and personal puzzle inputs are not included in this repository.
@@ -207,22 +323,41 @@ The `.gitignore` file excludes files named `input.txt` throughout the repository
 
 Files named `input_test.txt`, where included, contain independently created test data used to verify solutions and explore additional test cases.
 
+Official puzzle examples should not be committed to the repository.
+
 ## Other Programming Languages
 
 Solutions in other programming languages may be stored alongside the Python implementations, using the appropriate file extensions.
 
-For example:
+For example, a day directory might eventually look like this:
+
+```text
+day01/
+├── __init__.py
+├── input.txt
+├── input_test.txt
+├── solution_a.py
+├── solution_a.rb
+├── solution_a.js
+├── solution_a.sh
+├── tests_a.py
+└── tests_a.rb
+```
+
+These solutions can be run from the repository root using their respective interpreters.
 
 ```bash
 # Ruby
 ruby year2015/day01/solution_a.rb
 
 # JavaScript
-node year2024/day01/solution_a.js
+node year2015/day01/solution_a.js
 
 # Bash
-bash year2024/day01/solution_a.sh
+bash year2015/day01/solution_a.sh
 ```
+
+These commands can also be added to the `run_solution` or `run_tests` scripts.
 
 Additional language-specific setup instructions may be added as needed.
 
