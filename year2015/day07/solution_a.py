@@ -17,22 +17,16 @@ class Gate:
 
     def parse_specification(self):
         tokens = self.specification.split()
-        # print(tokens)
         if "NOT" in self.specification:
             self.gate = {"operator": "NOT", "input": self.numerical_str_to_int(tokens[1]), "output": None, "completed": False}
-            # print(self.gate)
         elif "AND" in self.specification:
             self.gate = {"operator": "AND", "inputA": self.numerical_str_to_int(tokens[0]), "inputB": self.numerical_str_to_int(tokens[2]), "output": None, "completed": False}
-            # print(self.gate)
         elif "OR" in self.specification:
             self.gate = {"operator": "OR", "inputA": self.numerical_str_to_int(tokens[0]), "inputB": self.numerical_str_to_int(tokens[2]), "output": None, "completed": False}
-            # print(self.gate)
         elif "SHIFT" in self.specification:
             self.gate = {"operator": tokens[1], "inputA": self.numerical_str_to_int(tokens[0]), "inputB": self.numerical_str_to_int(tokens[2]), "output": None, "completed": False}
-            # print(self.gate)
         else:
             self.gate = {"operator": "DIRECT", "input": self.numerical_str_to_int(tokens[0]), "output": None, "completed": False}
-            # print(self.gate)
 
 
 class Circuit:
@@ -63,55 +57,40 @@ class Circuit:
 
     def print_uncompleted(self):
         for gate in self.gates.values():
-            if gate["completed"] == False:
+            if not gate["completed"]:
                 print("uncompleted:", gate)
 
     def run(self):
         while self.num_completed < self.num_expected:
-            print("num_completed:", self.num_completed, "expected:", self.num_expected)
-            for name, gate in self.gates.items():
-                # print(name, gate)
-                if gate["completed"] == False:
+            for gate in self.gates.values():
+                if not gate["completed"]:
                     match gate["operator"]:
                         case "AND":
-                            # print("AND gate")
-                            self.evaluate_and(name, gate)
+                            self.evaluate_and(gate)
                         case "OR":
-                            # print("OR gate")
-                            self.evaluate_or(name, gate)
+                            self.evaluate_or(gate)
                         case "NOT":
-                            # print("NOT gate")
-                            self.evaluate_not(name, gate)
+                            self.evaluate_not(gate)
                         case "LSHIFT":
-                            # print("LSHIFT gate")
-                            self.evaluate_lshift(name, gate)
+                            self.evaluate_lshift(gate)
                         case "RSHIFT":
-                            # print("RSHIFT gate")
-                            self.evaluate_rshift(name, gate)
+                            self.evaluate_rshift(gate)
                         case "DIRECT":
-                            # print("DIRECT gate")
-                            self.evaluate_direct(name, gate)
+                            self.evaluate_direct(gate)
                         case _:
                             print("Unknown operation")
 
-    def evaluate_direct(self, name, gate):
-        # print("name:", name)
+    def evaluate_direct(self, gate):
         if isinstance(gate["input"], int):
-            # print('Im an int')
             gate["output"] = gate["input"]
             gate["completed"] = True
             self.num_completed += 1
-            # print("Current gate", gate)
-            # print(self.num_completed)
         elif self.gates[gate["input"]]["completed"]:
             gate["output"] = self.gates[gate["input"]]["output"]
             gate["completed"] = True
             self.num_completed += 1
-            # print("Current gate", name, gate)
-            # print(self.num_completed)
 
-    def evaluate_not(self, name, gate):
-        # print("name:", name)
+    def evaluate_not(self, gate):
         if isinstance(gate["input"], int):
             gate["output"] = ~gate["input"] & 0xFFFF
             gate["completed"] = True
@@ -121,8 +100,7 @@ class Circuit:
             gate["completed"] = True
             self.num_completed += 1
 
-    def evaluate_and(self, name, gate):
-        # print("name:", name)
+    def evaluate_and(self, gate):
         if isinstance(gate["inputA"], str) and self.gates[gate["inputA"]]["completed"]:
             gate["inputA"] = self.gates[gate["inputA"]]["output"]
         if isinstance(gate["inputB"], str) and self.gates[gate["inputB"]]["completed"]:
@@ -132,8 +110,7 @@ class Circuit:
             gate["completed"] = True
             self.num_completed += 1
 
-    def evaluate_or(self, name, gate):
-        # print("name:", name)
+    def evaluate_or(self, gate):
         if isinstance(gate["inputA"], str) and self.gates[gate["inputA"]]["completed"]:
             gate["inputA"] = self.gates[gate["inputA"]]["output"]
         if isinstance(gate["inputB"], str) and self.gates[gate["inputB"]]["completed"]:
@@ -143,8 +120,7 @@ class Circuit:
             gate["completed"] = True
             self.num_completed += 1
 
-    def evaluate_lshift(self, name, gate):
-        # print("name:", name)
+    def evaluate_lshift(self, gate):
         if isinstance(gate["inputA"], str) and self.gates[gate["inputA"]]["completed"]:
             gate["inputA"] = self.gates[gate["inputA"]]["output"]
         if isinstance(gate["inputB"], str) and self.gates[gate["inputB"]]["completed"]:
@@ -154,8 +130,7 @@ class Circuit:
             gate["completed"] = True
             self.num_completed += 1
 
-    def evaluate_rshift(self, name, gate):
-        # print("name:", name)
+    def evaluate_rshift(self, gate):
         if isinstance(gate["inputA"], str) and self.gates[gate["inputA"]]["completed"]:
             gate["inputA"] = self.gates[gate["inputA"]]["output"]
         if isinstance(gate["inputB"], str) and self.gates[gate["inputB"]]["completed"]:
@@ -181,14 +156,7 @@ def main():
         circuit.gates[name] = gate.gate
 
     circuit.run()
-    # print(circuit.gates)
-    print()
-    print(circuit)
-    print(circuit.num_completed, circuit.num_expected)
-    print()
     circuit.print_gate("a")
-
-    # circuit.print_uncompleted()
 
 if __name__ == "__main__":
     main()
