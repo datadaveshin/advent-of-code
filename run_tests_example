@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+###################################################################
+# Run `./run_tests_example` to run the year2015/day00 example code.
+# Please do not modify this file.
+# Instead, copy this file and rename it `run_tests`.
+# Then modify and use the `run_tests` file for your own solutions.
+# You may need to run `chmod +x run_tests` before using
+# `./run_tests` to run your own tests.
+###################################################################
+
+python3 -m year2015.day00.tests_a
+
+# python3 -m year2015.day01.solution_a
+# python3 -m year2015.day01.solution_b
+
+# python3 -m year2015.day07.solution_a
+# python3 -m year2015.day07.solution_b
