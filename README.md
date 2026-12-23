@@ -33,7 +33,6 @@ advent-of-code/
     │   └── tests_a.py
     └── day07/
         ├── __init__.py
-        ├── plan.md
         ├── solution_a.py
         └── tests_a.py
 ```

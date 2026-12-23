@@ -21,3 +21,7 @@ plan.md
 
 # Keep the example planning document
 !year2015/day00/plan.md
+
+# Ignore code runners
+run_solution
+run_tests
