@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-#
-# Uncomment or modify the command for the solution you want to run.
+
+###################################################################
+# Add, modify or comment/uncomment the command for the solution
+# you want to run.
 # Then run `./run_solution`
 ###################################################################
 
@@ -10,3 +12,4 @@ python3 -m year2015.day00.solution_a
 # python3 -m year2015.day01.solution_b
 
 # python3 -m year2015.day07.solution_a
+# python3 -m year2015.day07.solution_b

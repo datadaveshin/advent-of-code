@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
 ################################################################
-# Uncomment or modify the command for the tests you want to run.
+# Add, modify or comment/uncomment the command for the tests
+# you want to run.
 # Then run `./run_tests`
 ################################################################
 

@@ -21,11 +21,14 @@ advent-of-code/
 ├── README.md
 ├── assertions.py
 ├── run_solution
+├── run_solution_example
 ├── run_tests
+├── run_tests_example
 └── year2015/
     ├── __init__.py
     ├── day00/
     │   ├── __init__.py
+    │   ├── input_test.txt
     │   ├── solution_a.py
     │   └── tests_a.py
     └── day07/
@@ -116,64 +119,33 @@ Running the files as modules allows them to import shared utilities and other mo
 
 ### Convenience Scripts
 
-To avoid repeatedly typing the full module commands, two shell scripts are provided in the root directory:
+To avoid repeatedly typing the full module commands, two example shell scripts are provided in the root directory:
 
-- `run_solution` — runs the selected solution.
-- `run_tests` — runs the selected test suite.
+- `run_solution_example` — runs the selected day00 solution.
+- `run_tests_example` — runs the selected day00 test suite.
 
 Both scripts are initially configured to run the example modules in `year2015/day00/`, allowing you to try out the testing system before implementing an actual solution.
 
+Please copy them to new files named `run_solution` and `run_tests`, so we can preserve the originals here.
+
 #### run_solution
-
-```bash
-#!/usr/bin/env bash
-#
-# Uncomment or modify the command for the solution you want to run.
-# Then run `./run_solution`
-###################################################################
-
-python3 -m year2015.day00.solution_a
-
-# python3 -m year2015.day01.solution_a
-# python3 -m year2015.day01.solution_b
-
-# python3 -m year2015.day07.solution_a
-```
-
-#### run_tests
-
-```bash
-#!/usr/bin/env bash
-
-################################################################
-# Uncomment or modify the command for the tests you want to run.
-# Then run `./run_tests`
-################################################################
-
-python3 -m year2015.day00.tests_a
-
-# python3 -m year2015.day01.tests_a
-# python3 -m year2015.day01.tests_b
-
-# python3 -m year2015.day07.tests_a
-```
 
 If necessary, make the scripts executable:
 
 ```bash
-chmod +x run_solution run_tests
+chmod +x run_solution_example run_tests_example
 ```
 
 With the virtual environment activated, run the scripts from the root directory of the repository:
 
 ```bash
-./run_solution
-./run_tests
+./run_solution_example
+./run_tests_exmple
 ```
 
 The example test suite contains both passing and intentionally failing tests. The failing tests are included to demonstrate how the assertion functions report failures.
 
-When switching to another challenge, simply comment out the current command and uncomment or add the appropriate command in each script.
+When switching to another challenge, use your own copies, and simply comment out the current command and uncomment or add the appropriate command in each script.
 
 The scripts can also be used to run solutions and tests written in other programming languages by adding the appropriate interpreter commands.
 
