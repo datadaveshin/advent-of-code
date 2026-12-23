@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from assertions import assert_equality, assert_is_int, assert_is_string
+from assertions import assert_equality, assert_is_int
+
 from . import solution_a
 
 # Data

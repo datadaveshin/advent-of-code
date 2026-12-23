@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from assertions import assert_equality, assert_is_int, assert_is_string
+
 from . import solution_a
 
 BASE_DIR = Path(__file__).resolve().parent
