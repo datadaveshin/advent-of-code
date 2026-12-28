@@ -1,0 +1,60 @@
+#!/bin/bash
+
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+    echo "Usage: $0 YEAR DAY"
+    exit 1
+fi
+
+YEAR=$1
+DAY=$2
+
+if [[ ! $YEAR =~ ^[0-9]{4}$ || ! $DAY =~ ^[0-9]{2}$ ]]; then
+    echo "Expected format: $0 2015 02"
+    exit 1
+fi
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TEMPLATE_DIR="${ROOT_DIR}/.templates"
+DEST_DIR="${ROOT_DIR}/year${YEAR}/day${DAY}"
+
+mkdir -p "$DEST_DIR"
+
+for PART in a b; do
+    TITLE="Year ${YEAR} Problem Day ${DAY}${PART}"
+
+    for TYPE in solution tests; do
+        TEMPLATE="${TYPE}.py"
+        FILENAME="${TYPE}_${PART}.py"
+
+        if [[ -e "$DEST_DIR/$FILENAME" ]]; then
+            echo "Skipping existing file: $FILENAME"
+            continue
+        fi
+
+        if [[ ! -s "$TEMPLATE_DIR/$TEMPLATE" ]]; then
+            echo "Missing or empty template: $TEMPLATE" >&2
+            exit 1
+        fi
+
+        sed \
+            -e "s/PLACEHOLDER-TITLE/${TITLE}/g" \
+            -e "s/PLACEHOLDER-FILENAME/${FILENAME}/g" \
+            -e "s/PLACEHOLDER-PART/${PART}/g" \
+            "$TEMPLATE_DIR/$TEMPLATE" > "$DEST_DIR/$FILENAME"
+
+        echo "Created ${DEST_DIR}/${FILENAME}"
+    done
+done
+
+for FILENAME in input.txt input_test.txt __init__.py; do
+  if [[ ! -e "$DEST_DIR/$FILENAME" ]]; then
+    touch "$DEST_DIR/$FILENAME"
+    echo "Created ${DEST_DIR}/${FILENAME}"
+  fi
+done
+
+if [[ ! -e "$ROOT_DIR/year${YEAR}/__init__.py" ]]; then
+    touch "$ROOT_DIR/year${YEAR}/__init__.py"
+fi

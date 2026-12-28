@@ -24,17 +24,18 @@ advent-of-code/
 ├── run_solution_example
 ├── run_tests
 ├── run_tests_example
-└── year2015/
-    ├── __init__.py
-    ├── day00/
-    │   ├── __init__.py
-    │   ├── input_test.txt
-    │   ├── solution_a.py
-    │   └── tests_a.py
-    └── day07/
-        ├── __init__.py
-        ├── solution_a.py
-        └── tests_a.py
+├── year2015/
+│   ├── __init__.py
+│   ├── day00/
+│   │   ├── __init__.py
+│   │   ├── input_test.txt
+│   │   ├── solution_a.py
+│   │   └── tests_a.py
+│   └── day07/
+│       ├── __init__.py
+│       ├── solution_a.py
+│       └── tests_a.py
+└── generate_files
 ```
 
 Additional year and day directories will be added as more challenges are attempted. Solutions in other programming languages may be placed alongside the Python solutions.
@@ -45,7 +46,7 @@ Personal puzzle inputs (`input.txt`), Python cache files (`__pycache__/`), and t
 
 The `year2015/day00/` directory is not an actual Advent of Code challenge. It contains example solution and test modules demonstrating how the testing system works.
 
-It can be used as a reference or copied as a starting point when beginning a new challenge.
+It can be used as a reference when developing solutions and tests. The generate_files script provides a separate set of reusable templates for starting new challenges.
 
 The examples demonstrate:
 
@@ -139,7 +140,7 @@ With the virtual environment activated, run the scripts from the root directory 
 
 ```bash
 ./run_solution_example
-./run_tests_exmple
+./run_tests_example
 ```
 
 The example test suite contains both passing and intentionally failing tests. The failing tests are included to demonstrate how the assertion functions report failures.
@@ -258,27 +259,63 @@ This is intentionally a lightweight testing system for programming practice, rat
 
 ## Starting a New Challenge
 
-The `day00/` directory can be used as a template when starting a new Python challenge.
+The `generate_files` script automates the creation of solution
+and test modules for a new Advent of Code challenge using reusable
+templates stored in the `.templates/` directory.
 
-For example, to start Day 8 of Advent of Code 2015, run the following from the repository root:
+If necessary, make the script executable:
 
 ```bash
-mkdir -p year2015/day08
-
-cp year2015/day00/__init__.py year2015/day08/
-cp year2015/day00/solution_a.py year2015/day08/
-cp year2015/day00/tests_a.py year2015/day08/
+chmod +x generate_files
 ```
 
-Then:
+The script accepts two arguments:
 
-1. Obtain your personal puzzle input and save it as `input.txt` in the new directory.
-2. Modify `solution_a.py` to implement your solution.
-3. Modify `tests_a.py` to test your functions and expected results.
-4. Update the commands in `run_solution` and `run_tests`.
-5. Add additional solution and test modules for Part B as needed.
+```bash
+./generate_files YEAR DAY
+```
 
-Because the test module uses relative imports, its import statements can be reused in each new challenge directory.
+The year should contain four digits and the day should contain
+two digits, including a leading zero when necessary.
+
+For example, to start Day 8 of Advent of Code 2015, run the
+following from the repository root:
+
+```bash
+./generate_files 2015 08
+```
+
+This creates the following directory and files:
+
+```text
+year2015/day08/
+├── __init__.py
+├── input.txt
+├── input_test.txt
+├── solution_a.py
+├── solution_b.py
+├── tests_a.py
+└── tests_b.py
+```
+
+The script automatically customizes the generated module titles,
+filenames, and relative imports for the selected year, day,
+and problem part.
+
+Existing files are preserved, so the script can be run again
+without overwriting previously written solutions or tests.
+
+After generating the files:
+
+1. Obtain your personal puzzle input and save it as `input.txt`.
+2. Add any independently created test data to `input_test.txt`.
+3. Modify the solution modules to implement your solutions.
+4. Modify the test modules to test your functions and expected results.
+5. Update the commands in `run_solution` and `run_tests`.
+
+The templates in `.templates/` can be modified to customize
+the starting structure of future solutions and tests. Changes
+to the templates do not affect previously generated files.
 
 ## Puzzle Input Files
 

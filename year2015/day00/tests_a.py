@@ -64,5 +64,6 @@ def main():
     print("\n###################")
     print("#    END TESTS    #")
     print("###################")
+
 if __name__ == "__main__":
     main()
